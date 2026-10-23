@@ -1,6 +1,4 @@
-### Hi, I am null1979
-
-I build stuff as my occupation and for fun.... in private repositories.
+I build stuff as my occupation and for fun... in private repositories.
 
 <p>
   <img src="https://skillicons.dev/icons?i=ts,nextjs,react,tailwind,nodejs,python,docker,cloudflare,bash,neovim&perline=10" alt="TypeScript, Next.js, React, Tailwind CSS, Node.js, Python, Docker, Cloudflare, Bash, Neovim" />
