@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-label="$ whoami Jeremy Whiteford I lead engineering teams, and I build the systems that let AI do the routine work. Most recently VP of Digital Experience. I led teams and reviewed their work. $ cat now.txt Part time, I run Flagstaff Websites, a tech business for people in my county. I meet every client in person, and many are my friends and neighbours. $ git log --oneline flagstaff-platform | wc -l 5,081 commits since Dec 2025, about 3,300 of them mine 8 client sites, each with its own Worker, D1 database, R2 bucket and MCP server I review UX and accessibility changes myself, and I cut every release by hand. $ ls ~/.jeremy reviews/   fixes/   trust-levels/ Code decides what a model may do. Nothing posts until I approve it. 751 commits since Jul 2026 · 45,000 lines of TypeScript · 220 test files">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; font-size: 14px; fill: #e6edf3; white-space: pre; }
+    .p { fill: #7ee787; font-weight: 700; }
+    .t { fill: #e6edf3; }
+    .d { fill: #8b949e; }
+    .dir { fill: #79c0ff; font-weight: 700; }
+    .name { font-weight: 700; font-size: 16px; }
+    .n { fill: #e3b341; font-weight: 700; }
+    .bar { fill: #8b949e; font-size: 12px; }
+    .c { shape-rendering: crispEdges; fill: #0d1117; transform-box: fill-box; transform-origin: right; transform: scaleX(0); animation-name: type; animation-fill-mode: both; }
+    .o { animation: show 0.2s ease-out both; }
+    .k { fill: #7ee787; animation: show 0.01s both, blink 1.1s steps(1) infinite; }
+    @keyframes type { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+    @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .c, .o, .k { animation: none; } }
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="479" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <path d="M0.5 36 V10.5 a10 10 0 0 1 10 -10 H829.5 a10 10 0 0 1 10 10 V36 Z" fill="#161b22"/>
+  <line x1="0.5" y1="36" x2="839.5" y2="36" stroke="#30363d"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+  <text class="bar" x="420" y="22" text-anchor="middle">jeremy@flagstaff: ~</text>
+  <text x="28" y="70"><tspan class="p">$</tspan> <tspan class="t">whoami</tspan></text>
+  <rect class="c" x="45" y="54" width="61" height="23" style="animation-delay:0.60s;animation-duration:0.27s;animation-timing-function:steps(6,end)"/>
+  <text x="28" y="92" class="o name" style="animation-delay:1.12s">Jeremy Whiteford</text>
+  <text x="28" y="114" class="o t" style="animation-delay:1.24s">I lead engineering teams, and I build the systems that let AI do the routine work.</text>
+  <text x="28" y="136" class="o d" style="animation-delay:1.36s">Most recently VP of Digital Experience. I led teams and reviewed their work.</text>
+  <text x="28" y="171.2"><tspan class="p">$</tspan> <tspan class="t">cat now.txt</tspan></text>
+  <rect class="c" x="45" y="155.2" width="103" height="23" style="animation-delay:1.63s;animation-duration:0.49s;animation-timing-function:steps(11,end)"/>
+  <text x="28" y="193.2" class="o t" style="animation-delay:2.37s">Part time, I run Flagstaff Websites, a tech business for people in my county.</text>
+  <text x="28" y="215.2" class="o t" style="animation-delay:2.49s">I meet every client in person, and many are my friends and neighbours.</text>
+  <text x="28" y="250.39999999999998"><tspan class="p">$</tspan> <tspan class="t">git log --oneline flagstaff-platform | wc -l</tspan></text>
+  <rect class="c" x="45" y="234.39999999999998" width="381" height="23" style="animation-delay:2.76s;animation-duration:1.98s;animation-timing-function:steps(44,end)"/>
+  <text x="28" y="272.4" class="o t" style="animation-delay:4.99s"><tspan class="n">5,081</tspan> commits since Dec 2025, about <tspan class="n">3,300</tspan> of them mine</text>
+  <text x="28" y="294.4" class="o t" style="animation-delay:5.11s"><tspan class="n">8</tspan> client sites, each with its own Worker, D1 database, R2 bucket and MCP server</text>
+  <text x="28" y="316.4" class="o d" style="animation-delay:5.23s">I review UX and accessibility changes myself, and I cut every release by hand.</text>
+  <text x="28" y="351.59999999999997"><tspan class="p">$</tspan> <tspan class="t">ls ~/.jeremy</tspan></text>
+  <rect class="c" x="45" y="335.59999999999997" width="111" height="23" style="animation-delay:5.50s;animation-duration:0.54s;animation-timing-function:steps(12,end)"/>
+  <text x="28" y="373.59999999999997" class="o dir" style="animation-delay:6.29s">reviews/   fixes/   trust-levels/</text>
+  <text x="28" y="395.59999999999997" class="o t" style="animation-delay:6.41s">Code decides what a model may do. Nothing posts until I approve it.</text>
+  <text x="28" y="417.59999999999997" class="o d" style="animation-delay:6.53s"><tspan class="n">751</tspan> commits since Jul 2026 · <tspan class="n">45,000</tspan> lines of TypeScript · <tspan class="n">220</tspan> test files</text>
+  <text x="28" y="452.79999999999995" class="o" style="animation-delay:6.80s"><tspan class="p">$</tspan></text>
+  <rect class="k" x="45" y="438.79999999999995" width="9" height="18" style="animation-delay:6.80s,6.80s"/>
+</svg>

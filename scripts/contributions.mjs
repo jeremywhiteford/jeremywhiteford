@@ -5,12 +5,18 @@ const CELL = 10
 const STEP = 13
 const DAYS_PER_WEEK = 7
 const LEVELS = 4
-const HEADER = 28
-const MARGIN = 4
+const HEADER = 44
+const FOOTER = 34
+const MARGIN = 20
+const WIDTH = 840
+const FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
-const THEMES = {
-  light: { text: '#1f2328', cells: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'] },
-  dark: { text: '#e6edf3', cells: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] },
+const TERMINAL = {
+  background: '#0d1117',
+  border: '#30363d',
+  text: '#e6edf3',
+  dim: '#8b949e',
+  cells: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
 }
 
 const DAY_CELL = /<td\b[^>]*\bdata-date="(\d{4}-\d{2}-\d{2})"[^>]*\bid="([^"]+)"/g
@@ -56,28 +62,35 @@ export function levelFor(count, quartiles) {
 
 const weekdayOf = (date) => new Date(`${date}T00:00:00Z`).getUTCDay()
 
-const cellSvg = (date, count, index, offset, quartiles, colours) => {
+const cellSvg = (date, count, index, offset, quartiles, left) => {
   const slot = index + offset
-  const x = MARGIN + Math.floor(slot / DAYS_PER_WEEK) * STEP
+  const x = left + Math.floor(slot / DAYS_PER_WEEK) * STEP
   const y = HEADER + (slot % DAYS_PER_WEEK) * STEP
-  const fill = colours[levelFor(count, quartiles)]
-  return `<rect x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2" fill="${fill}"><title>${count} on ${date}</title></rect>`
+  const fill = TERMINAL.cells[levelFor(count, quartiles)]
+  return `<rect class="day" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2" fill="${fill}"><title>${count} on ${date}</title></rect>`
 }
 
-export function renderSvg(days, themeName) {
-  const theme = THEMES[themeName]
+const textSvg = (x, y, fill, content, anchor = 'start') =>
+  `<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}">${content}</text>`
+
+export function renderSvg(days, updated) {
   const entries = [...days]
   const offset = weekdayOf(entries[0][0])
   const quartiles = quartilesOf(entries.map(([, count]) => count))
   const total = entries.reduce((sum, [, count]) => sum + count, 0).toLocaleString('en-CA')
   const weeks = Math.ceil((entries.length + offset) / DAYS_PER_WEEK)
-  const width = MARGIN * 2 + weeks * STEP
-  const height = HEADER + DAYS_PER_WEEK * STEP + MARGIN
+  const width = Math.max(WIDTH, MARGIN * 2 + weeks * STEP)
+  const left = Math.round((width - weeks * STEP + (STEP - CELL)) / 2)
+  const height = HEADER + DAYS_PER_WEEK * STEP + FOOTER
   const label = `${total} contributions in the last year, across all my accounts`
-  const cells = entries.map(([date, count], i) => cellSvg(date, count, i, offset, quartiles, theme.cells))
+  const cells = entries.map(([date, count], i) => cellSvg(date, count, i, offset, quartiles, left))
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">`,
-    `<text x="${MARGIN}" y="16" fill="${theme.text}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14">${label}</text>`,
+    `<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" fill="${TERMINAL.background}" stroke="${TERMINAL.border}"/>`,
+    `<g font-family="${FONT}" font-size="14">`,
+    textSvg(left, 28, TERMINAL.text, label),
+    textSvg(width - left, height - 14, TERMINAL.dim, `updated ${updated}`, 'end'),
+    '</g>',
     ...cells,
     '</svg>',
   ].join('\n')
@@ -93,11 +106,8 @@ async function main(users, outDir) {
   if (users.length === 0) throw new Error('Give at least one GitHub user name')
   const days = sumCalendars(await Promise.all(users.map(fetchCalendar)))
   await mkdir(outDir, { recursive: true })
-  await Promise.all(
-    Object.keys(THEMES).map((name) =>
-      writeFile(`${outDir}/contributions-${name}.svg`, renderSvg(days, name)),
-    ),
-  )
+  const updated = new Date().toISOString().slice(0, 10)
+  await writeFile(`${outDir}/contributions.svg`, renderSvg(days, updated))
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

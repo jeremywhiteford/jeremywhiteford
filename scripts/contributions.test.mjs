@@ -86,7 +86,7 @@ test('renderSvg states the combined total in its accessible label', () => {
     ['2026-12-06', 1200],
     ['2026-12-07', 34],
   ])
-  assert.match(renderSvg(days, 'light'), /aria-label="1,234 contributions in the last year/)
+  assert.match(renderSvg(days, '2026-12-07'), /aria-label="1,234 contributions in the last year/)
 })
 
 test('renderSvg draws one cell for each day', () => {
@@ -95,5 +95,10 @@ test('renderSvg draws one cell for each day', () => {
     ['2026-12-06', 1],
     ['2026-12-07', 2],
   ])
-  assert.equal(renderSvg(days, 'dark').match(/<rect /g).length, 3)
+  assert.equal(renderSvg(days, '2026-12-07').match(/<rect class="day"/g).length, 3)
+})
+
+test('renderSvg shows the date of the last update', () => {
+  const days = new Map([['2026-12-07', 3]])
+  assert.match(renderSvg(days, '2026-12-07'), />updated 2026-12-07</)
 })

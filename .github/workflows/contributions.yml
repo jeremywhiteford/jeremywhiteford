@@ -33,6 +33,6 @@ jobs:
           git init -q -b output
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add contributions-light.svg contributions-dark.svg
+          git add contributions.svg
           git commit -q -m 'chore: render the contribution graph'
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" output
