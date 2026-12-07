@@ -1,6 +1,6 @@
-Hi, I'm Jeremy. I build stuff as my occupation and for fun, mostly in private repositories. I run Flagstaff Websites, where I build and host websites for clients.
+Hi, I'm Jeremy. I build stuff as my occupation and for fun, mostly in private repositories. I've built a small platform that hosts websites and applications for clients that are my friends and neighbors.
 
-## Flagstaff Websites platform
+## "The Platform" is Flagstaff-
 
 One monorepo runs every client site: Next.js (App Router) and Payload CMS 3 on Cloudflare Workers. Each client gets its own Worker, D1 database and R2 bucket. No two clients share a database, and a client who leaves takes their Worker, database and media with them.
 
@@ -12,8 +12,8 @@ The repo is private because it holds client work.
 
 ## AI in the client sites
 
-- Each site has its own MCP server. A client connects Claude or ChatGPT through OAuth 2.1, then drafts, edits and publishes pages, uploads media and reads site stats from the chat. The server has 17 tools.
-- Each site has a monthly AI spend cap. A new site starts at $2. I can change one site's cap from the admin dashboard without a deploy.
+- Each site has its own MCP server. A client connects Claude, ChatGPT or Grok through OAuth 2.1, then drafts, edits and publishes pages, uploads media and reads site stats from the chat. The server has 17 tools.
+- Each site has a monthly AI spend cap. I can change one site's cap from the admin dashboard without a deploy.
 
 ## How I work with agents
 
@@ -27,6 +27,9 @@ One `AGENTS.md` file gives the same rules to Claude Code, Codex, Cursor and Code
 ## Public code
 
 - [DecapCMS-Webstudio](https://github.com/null1979/DecapCMS-Webstudio): Decap CMS output, with instructions to link it into Webstudio.
+
+## Minor Opensource contributions
+- *list them here
 
 <p>
   <img src="https://skillicons.dev/icons?i=ts,nextjs,react,tailwind,nodejs,python,docker,cloudflare,bash,neovim&perline=10" alt="TypeScript, Next.js, React, Tailwind CSS, Node.js, Python, Docker, Cloudflare, Bash, Neovim" />
