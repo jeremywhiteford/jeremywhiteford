@@ -1,0 +1,38 @@
+name: Contribution graph
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-graph
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the graph script
+        run: node --test scripts/contributions.test.mjs
+
+      - name: Render the combined graph
+        env:
+          OUT_DIR: ${{ runner.temp }}/graph
+          GRAPH_ACCOUNTS: ${{ secrets.GRAPH_ACCOUNTS }}
+        run: node scripts/contributions.mjs $GRAPH_ACCOUNTS
+
+      - name: Publish the graph to the output branch
+        working-directory: ${{ runner.temp }}/graph
+        run: |
+          git init -q -b output
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add contributions-light.svg contributions-dark.svg
+          git commit -q -m 'chore: render the contribution graph'
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" output
