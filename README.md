@@ -22,20 +22,20 @@ One `AGENTS.md` file gives the same rules to Claude Code, Codex, Cursor and Code
 ## Contributions, last 12 months
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/null1979/null1979/output/contributions-dark.svg" />
-  <img src="https://raw.githubusercontent.com/null1979/null1979/output/contributions-light.svg" alt="Combined contribution graph for the last 12 months, across all my accounts" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/contributions-dark.svg" />
+  <img src="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/contributions-light.svg" alt="Combined contribution graph for the last 12 months, across all my accounts" />
 </picture>
 
 - Flagstaff-Builds (my business account): 5,236
-- null1979 (this account): 1,602
+- jeremywhiteford (this account): 1,602
 
 ## Public code
 
-- [DecapCMS-Webstudio](https://github.com/null1979/DecapCMS-Webstudio): Decap CMS output, with instructions to link it into Webstudio.
+- [DecapCMS-Webstudio](https://github.com/jeremywhiteford/DecapCMS-Webstudio): Decap CMS output, with instructions to link it into Webstudio.
 
 ## Minor open source contributions
 
-- [herdr-remote](https://github.com/dcolinmorgan/herdr-remote/pulls?q=is%3Apr+author%3Anull1979+is%3Amerged): 20 merged pull requests in October 2026. Fixes and features for the Mac menu bar app, the web app and the install script, plus CI that runs the tests on every pull request.
+- [herdr-remote](https://github.com/dcolinmorgan/herdr-remote/pulls?q=is%3Apr+author%3Ajeremywhiteford+is%3Amerged): 20 merged pull requests in October 2026. Fixes and features for the Mac menu bar app, the web app and the install script, plus CI that runs the tests on every pull request.
 - [webstudio-community](https://github.com/webstudio-is/webstudio-community/pulls?q=is%3Apr+author%3AFlagstaff-Builds+is%3Amerged): 11 merged documentation pull requests from 2023 to 2026, including custom fonts, Radix components and local setup.
 
 <p>
