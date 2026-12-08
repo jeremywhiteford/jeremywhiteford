@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="260" viewBox="0 0 840 260" role="img" aria-label="How the platform works. Jeremy and coding agents open pull requests in one monorepo. CI gates check every pull request. Each of the 8 client sites deploys to its own Cloudflare Worker, D1 database and R2 bucket.">
   <style>
-    .box { fill: #f6f8fa; stroke: #d0d7de; }
-    .site { fill: #ffffff; stroke: #0f766e; }
-    .title { fill: #1f2328; font-weight: 600; }
-    .text { fill: #57606a; }
-    .accent { fill: #0f766e; }
-    .arrow { stroke: #0f766e; }
-    .head { fill: #0f766e; }
+    .box { fill: #fffaf3; stroke: #dfdad9; }
+    .site { fill: #faf4ed; stroke: #d7827e; }
+    .title { fill: #575279; font-weight: 600; }
+    .text { fill: #797593; }
+    .accent { fill: #907aa9; }
+    .arrow { stroke: #907aa9; }
+    .head { fill: #907aa9; }
     @media (prefers-color-scheme: dark) {
-      .box { fill: #161b22; stroke: #30363d; }
-      .site { fill: #111a20; stroke: #7dd3c7; }
-      .title { fill: #e6edf3; }
-      .text { fill: #9da9b7; }
-      .accent { fill: #7dd3c7; }
-      .arrow { stroke: #7dd3c7; }
-      .head { fill: #7dd3c7; }
+      .box { fill: #1f1d2e; stroke: #403d52; }
+      .site { fill: #191724; stroke: #ebbcba; }
+      .title { fill: #e0def4; }
+      .text { fill: #908caa; }
+      .accent { fill: #c4a7e7; }
+      .arrow { stroke: #c4a7e7; }
+      .head { fill: #c4a7e7; }
     }
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
   </style>

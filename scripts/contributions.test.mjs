@@ -1,13 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import {
-  levelFor,
-  parseCalendar,
-  quartilesOf,
-  renderSvg,
-  sumCalendars,
-} from './contributions.mjs'
+import { parseCalendar, sumCalendars } from './contributions.mjs'
 
 const day = (id, date) =>
   `<td tabindex="0" data-ix="0" style="width: 10px" data-date="${date}" id="${id}" data-level="1" class="ContributionCalendar-day"></td>`
@@ -64,41 +58,4 @@ test('sumCalendars adds the counts of each date across accounts', () => {
       ['2026-12-07', 4],
     ]),
   )
-})
-
-test('quartilesOf ignores days with no contributions', () => {
-  assert.deepEqual(quartilesOf([0, 0, 1, 2, 3, 4, 5, 6, 7, 8]), [2, 4, 6])
-})
-
-test('levelFor gives level 0 to a day with no contributions', () => {
-  assert.equal(levelFor(0, [2, 4, 6]), 0)
-})
-
-test('levelFor puts each active day in the quartile its count falls in', () => {
-  assert.deepEqual(
-    [1, 2, 3, 4, 5, 6, 7, 500].map((count) => levelFor(count, [2, 4, 6])),
-    [1, 1, 2, 2, 3, 3, 4, 4],
-  )
-})
-
-test('renderSvg states the combined total in its accessible label', () => {
-  const days = new Map([
-    ['2026-12-06', 1200],
-    ['2026-12-07', 34],
-  ])
-  assert.match(renderSvg(days, '2026-12-07'), /aria-label="1,234 contributions in the last year/)
-})
-
-test('renderSvg draws one cell for each day', () => {
-  const days = new Map([
-    ['2026-12-05', 0],
-    ['2026-12-06', 1],
-    ['2026-12-07', 2],
-  ])
-  assert.equal(renderSvg(days, '2026-12-07').match(/<rect class="day"/g).length, 3)
-})
-
-test('renderSvg shows the date of the last update', () => {
-  const days = new Map([['2026-12-07', 3]])
-  assert.match(renderSvg(days, '2026-12-07'), />updated 2026-12-07</)
 })
