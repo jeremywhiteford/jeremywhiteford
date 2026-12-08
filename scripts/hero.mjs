@@ -119,7 +119,7 @@ const windowFrame = (p, { x, y, w, h }, label, grow, focus) =>
 
 export const INTRO = [
   'I lead engineering teams, architect software platforms and actively build technology.',
-  'My experience covers engineering leadership, enterprise software, UX and design systems, accessibility and VPAT compliance, performance, cloud delivery and AI-assisted development.',
+  'My experience covers engineering leadership, enterprise software, UX and design systems, accessibility and VPAT reporting, performance, cloud delivery and AI-assisted development.',
   'On evenings and weekends, I build and run software for small businesses in my own rural community.',
 ]
 
@@ -133,6 +133,7 @@ const ABOUT = [
   ['gap', 22],
   ['name', 'Jeremy Whiteford'],
   ['role', 'Engineering leader'],
+  ['former', 'Former VP of Digital Experience'],
   ...INTRO.flatMap((paragraph) => [
     ['gap', 10],
     ...wrap(paragraph, 44).map((line) => ['text', line]),
@@ -142,6 +143,7 @@ const ABOUT = [
 const aboutLine = (p, kind, value) => {
   if (kind === 'name') return span(value, p.text, `${bold} font-size="18"`)
   if (kind === 'role') return span(value, p.a2, bold)
+  if (kind === 'former') return span(value, p.dim)
   return span(value, p.text)
 }
 
@@ -171,7 +173,7 @@ const SKILLS = [
   ['Leadership', 'a1', [['', 'Engineering teams'], ['', 'Technical direction'], ['', 'Code review'], ['', 'Release management']]],
   ['Architecture and code review', 'a2', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['payloadcms', 'Payload CMS']]],
   ['Testing', 'foam', [['playwright', 'Playwright'], ['storybook', 'Storybook'], ['chromatic', 'Chromatic'], ['puppeteer', 'Puppeteer'], ['', 'Visual regression']]],
-  ['Accessibility and quality', 'a2', [['', 'WCAG'], ['', 'VPAT compliance'], ['', 'Performance'], ['', 'Design systems']]],
+  ['Accessibility and quality', 'a2', [['', 'WCAG'], ['', 'VPAT reporting'], ['', 'Performance'], ['', 'Design systems']]],
   ['Delivery and operations', 'gold', [['github', 'GitHub org admin'], ['githubactions', 'GitHub Actions'], ['cloudflare', 'Cloudflare'], ['docker', 'Docker'], ['sentry', 'Sentry'], ['jira', 'Jira']]],
   ['AI development', 'a1', [['', 'Agent workflows'], ['', 'Right model for each task'], ['', 'Shared agent rules']]],
 ]
@@ -306,7 +308,7 @@ const STATIC_CSS = `
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }`
 
 const summary = (total, updated) => [
-  'Jeremy Whiteford, engineering leader.',
+  'Jeremy Whiteford, engineering leader and former VP of Digital Experience.',
   ...INTRO,
   `Expertise: ${SKILLS.map(([h, , chips]) => `${h}: ${chips.map(([, l]) => l).join(', ')}`).join('. ')}. ${SKILLS_NOTE}`,
   `Activity: ${total} contributions in the last 12 months, across all my GitHub accounts, rebuilt every night, last synced ${updated}. ${MERGED_PRS} merged pull requests to open-source projects.`,

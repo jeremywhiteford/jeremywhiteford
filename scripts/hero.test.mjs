@@ -94,3 +94,13 @@ test('renderHero names no AI products or tools that Jeremy does not use', () => 
 test('renderHero says the expertise list is a sample', () => {
   assert.match(render(), /I learn the stack each team uses/)
 })
+
+test('renderHero shows the former VP role under the name', () => {
+  assert.match(render(), />Former VP of Digital Experience</)
+})
+
+test('renderHero calls the VPAT work reporting', () => {
+  const svg = render()
+  assert.match(svg, /VPAT reporting/)
+  assert.doesNotMatch(svg, /VPAT compliance/)
+})
