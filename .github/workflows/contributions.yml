@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Test the scripts
-        run: node --test scripts/contributions.test.mjs scripts/hero.test.mjs scripts/platform.test.mjs
+        run: node --test scripts/*.test.mjs
 
       - name: Render the hero with live contribution data
         env:
