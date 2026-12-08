@@ -2,16 +2,22 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-dark-mobile.svg" />
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-light-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-dark.svg" />
-  <img src="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-light.svg" width="100%" alt="Jeremy Whiteford, engineering leader. About, skills and activity panes. The same text is below the image." />
+  <img src="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-light.svg" width="100%" alt="Jeremy Whiteford, engineering leader. About, expertise and activity panes. The introduction and expertise are repeated below. Open the image for contribution totals and sync time." />
 </picture>
 
 ### About
 
-I lead engineering teams. Most recently, I was VP of Digital Experience. My teams built and ran enterprise software, and I reviewed and approved their work before each release.
+I lead engineering teams, architect software platforms and actively build technology.
 
-I use many AI tools. I keep my preferences, style rules and directions in my own harness, outside any one tool. Each AI reads the same rules, so my work does not depend on one company.
+My experience spans engineering leadership, enterprise software, accessibility, design systems, cloud infrastructure and AI-assisted development.
 
-Evenings and weekends, I consult and build tech for small businesses in my county. I built one platform that runs all of their websites.
+Outside my corporate career, I independently build and operate software platforms supporting rural businesses.
+
+### Selected achievements
+
+- Built one platform for 8 client sites, with 27 shared packages and 24 automated workflows for testing, deployment, backups and releases.
+- Contributed [20 merged pull requests to herdr-remote](https://github.com/dcolinmorgan/herdr-remote/pulls?q=is%3Apr+author%3Ajeremywhiteford+is%3Amerged), across the Mac app, web app, installer and CI.
+- Contributed [11 merged documentation pull requests to Webstudio](https://github.com/webstudio-is/webstudio-community/pulls?q=is%3Apr+author%3AFlagstaff-Builds+is%3Amerged).
 
 <details>
 <summary>How the platform works</summary>
@@ -25,20 +31,18 @@ Evenings and weekends, I consult and build tech for small businesses in my count
 
 </details>
 
-### Skills
+### Leadership and engineering expertise
 
-- **Languages:** TypeScript, JavaScript, Python, Bash
-- **Web:** React, Next.js, Tailwind CSS, Node.js
-- **Content and data:** Payload CMS, Supabase, SQLite
-- **Cloud and delivery:** Cloudflare, Docker, GitHub Actions, Hetzner
-- **AI tools:** Claude, Codex, Cursor, CodeRabbit
-- **Design and quality:** accessibility (WCAG), VPAT compliance, design systems, UX/UI in Figma, performance
+- **Leadership:** engineering teams, technical direction, software delivery
+- **Platforms:** TypeScript, React, Next.js, Payload CMS
+- **Cloud and delivery:** Cloudflare, Docker, GitHub Actions
+- **Design and quality:** accessibility (WCAG), design systems, UX/UI in Figma
+- **AI development:** shared agent rules, Claude, Codex, CodeRabbit
+
+I keep my engineering preferences and agent rules outside individual AI tools, so I can use the same practices across vendors.
 
 ### Activity
 
-The Activity pane is live. Every night, a GitHub Action counts the contributions from all my GitHub accounts and draws the image again.
+The hero's Activity pane shows contributions across my GitHub accounts and the last sync time. A GitHub Action rebuilds it nightly.
 
-My client work is on [@Flagstaff-Builds](https://github.com/Flagstaff-Builds).
-
-- [herdr-remote](https://github.com/dcolinmorgan/herdr-remote/pulls?q=is%3Apr+author%3Ajeremywhiteford+is%3Amerged): 20 merged pull requests to the Mac app, web app, installer and CI
-- [webstudio-community](https://github.com/webstudio-is/webstudio-community/pulls?q=is%3Apr+author%3AFlagstaff-Builds+is%3Amerged): 11 merged documentation pull requests
+My client work is on [@Flagstaff-Builds](https://github.com/Flagstaff-Builds). The expandable architecture shows how I share code, separate client infrastructure and review changes before release. The platform repository stays private because it contains client work.

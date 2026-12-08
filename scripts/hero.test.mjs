@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 
 import { LAYOUTS, levelFor, quartilesOf, renderHero, syncLabel } from './hero.mjs'
 import { PALETTES } from './svg.mjs'
@@ -38,7 +39,7 @@ test('renderHero shows the date of the last sync', () => {
 
 test('renderHero titles the three panes in plain words', () => {
   const svg = render()
-  for (const title of ['About', 'Skills', 'Activity']) assert.match(svg, new RegExp(`> ${title} <`))
+  for (const title of ['About', 'Expertise', 'Activity']) assert.match(svg, new RegExp(`> ${title} <`))
 })
 
 test('renderHero paints the dark and light palettes with different backgrounds', () => {
@@ -62,4 +63,22 @@ test('renderHero stacks the panes in a narrow image for phones', () => {
 
 test('renderHero turns off every animation when the reader asks for reduced motion', () => {
   assert.match(render(), /@media \(prefers-reduced-motion: reduce\) \{ \* \{ animation: none !important; \} \}/)
+})
+
+
+test('the README introduction stays equivalent to the hero in every layout and palette', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+  const paragraphs = readme.split('### About\n\n')[1].split('\n\n### Selected achievements')[0].split('\n\n')
+  assert.equal(paragraphs.length, 3)
+  for (const palette of Object.values(PALETTES)) {
+    for (const layout of Object.values(LAYOUTS)) {
+      const svg = renderHero(palette, daysFrom([3]), 'Dec 7', layout)
+      const label = /aria-label="([^"]*)"/.exec(svg)[1]
+      const visibleText = [...svg.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((match) => match[1]).join(' ')
+      for (const paragraph of paragraphs) {
+        assert.ok(label.includes(paragraph), `Accessible label lacks: ${paragraph}`)
+        assert.ok(visibleText.includes(paragraph), `Visible hero lacks: ${paragraph}`)
+      }
+    }
+  }
 })

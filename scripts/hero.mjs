@@ -101,28 +101,26 @@ const windowFrame = (p, { x, y, w, h }, label, grow, focus) =>
   `<g class="${focus.cls}" style="${focus.style}">${box(x, y, w, h, 'none', 'url(#focus)')}</g></g>` +
   title(p, x, y, label)
 
+const INTRO = [
+  'I lead engineering teams, architect software platforms and actively build technology.',
+  'My experience spans engineering leadership, enterprise software, accessibility, design systems, cloud infrastructure and AI-assisted development.',
+  'Outside my corporate career, I independently build and operate software platforms supporting rural businesses.',
+]
+
+const wrap = (paragraph, width) => paragraph.split(' ').reduce((lines, word) => {
+  if (lines.at(-1).length + word.length + 1 > width) lines.push(word)
+  else lines[lines.length - 1] += `${lines.at(-1) ? ' ' : ''}${word}`
+  return lines
+}, [''])
+
 const ABOUT = [
   ['gap', 22],
   ['name', 'Jeremy Whiteford'],
   ['role', 'Engineering leader'],
-  ['gap', 10],
-  ['text', 'I lead engineering teams, and I build'],
-  ['text', 'the systems that let AI do the routine work.'],
-  ['gap', 10],
-  ['head', 'Most recently'],
-  ['strong', 'VP of Digital Experience'],
-  ['text', '· Directed the teams that built and ran'],
-  ['indent', 'our enterprise software'],
-  ['text', '· Reviewed and approved their work'],
-  ['gap', 10],
-  ['head', 'How I work'],
-  ['text', '· I review all design and accessibility work'],
-  ['text', '· I test on staging, then release by hand'],
-  ['text', '· My own AI harness gives every AI tool'],
-  ['indent', 'the same rules, so I avoid vendor lock-in'],
-  ['gap', 10],
-  ['dim', 'Evenings and weekends, I consult and build'],
-  ['dim', 'tech for small businesses in my county.'],
+  ...INTRO.flatMap((paragraph) => [
+    ['gap', 10],
+    ...wrap(paragraph, 44).map((line) => ['text', line]),
+  ]),
 ]
 
 const aboutLine = (p, kind, value) => {
@@ -158,12 +156,11 @@ const loadingSlot = (tl, L) => {
 }
 
 const SKILLS = [
-  ['Languages', 'a1', [['typescript', 'TypeScript'], ['javascript', 'JavaScript'], ['python', 'Python'], ['gnubash', 'Bash']]],
-  ['Web', 'a2', [['react', 'React'], ['nextdotjs', 'Next.js'], ['tailwindcss', 'Tailwind CSS'], ['nodedotjs', 'Node.js']]],
-  ['Content and data', 'foam', [['payloadcms', 'Payload CMS'], ['supabase', 'Supabase'], ['sqlite', 'SQLite']]],
-  ['Cloud and delivery', 'gold', [['cloudflare', 'Cloudflare'], ['docker', 'Docker'], ['githubactions', 'GitHub Actions'], ['hetzner', 'Hetzner']]],
-  ['AI tools', 'a1', [['claude', 'Claude'], ['', 'Codex'], ['cursor', 'Cursor'], ['coderabbit', 'CodeRabbit']]],
-  ['Design and quality', 'a2', [['', 'Accessibility (WCAG)'], ['', 'VPAT compliance'], ['', 'Design systems'], ['figma', 'UX/UI in Figma'], ['', 'Performance']]],
+  ['Leadership', 'a1', [['', 'Engineering teams'], ['', 'Technical direction'], ['', 'Software delivery']]],
+  ['Platforms', 'a2', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['payloadcms', 'Payload CMS']]],
+  ['Cloud and delivery', 'gold', [['cloudflare', 'Cloudflare'], ['docker', 'Docker'], ['githubactions', 'GitHub Actions']]],
+  ['Design and quality', 'a2', [['', 'Accessibility (WCAG)'], ['', 'Design systems'], ['figma', 'UX/UI in Figma']]],
+  ['AI development', 'a1', [['', 'Shared agent rules'], ['claude', 'Claude'], ['', 'Codex'], ['coderabbit', 'CodeRabbit']]],
 ]
 
 const chip = (p, colour, x, y, [icon, label]) => {
@@ -275,7 +272,7 @@ const windows = (tl, p, L, days, total) => {
     ? { cls: '', style: '' }
     : { cls: 'from-top', style: move(tl, T.split2, `scaleY(${(L.skillsStart.h / L.skills.h).toFixed(4)})`) }
   const about = windowFrame(p, L.about, 'About', growAbout, { cls: 'gone', style: until(tl, T.split) })
-  const skills = windowFrame(p, L.skills, 'Skills', growSkills, { cls: 'gone', style: between(tl, T.split, T.split2) })
+  const skills = windowFrame(p, L.skills, 'Expertise', growSkills, { cls: 'gone', style: between(tl, T.split, T.split2) })
   const activity = windowFrame(p, L.activity, 'Activity', { cls: '', style: '' }, { cls: '', style: '' })
   return [
     `<g>${about}${loadingSlot(tl, L)}${aboutPane(tl, p, L)}</g>`,
@@ -292,11 +289,9 @@ const STATIC_CSS = `
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }`
 
 const summary = (total, updated) => [
-  'Jeremy Whiteford, engineering leader. I lead engineering teams, and I build the systems that let AI do the routine work.',
-  'Most recently VP of Digital Experience: I directed the teams that built and ran our enterprise software, and I reviewed and approved their work.',
-  'How I work: I review all design and accessibility work. I test on staging, then release by hand. My own AI harness gives every AI tool the same rules, so I avoid vendor lock-in.',
-  'Evenings and weekends, I consult and build tech for small businesses in my county.',
-  `Skills: ${SKILLS.map(([h, , chips]) => `${h}: ${chips.map(([, l]) => l).join(', ')}`).join('. ')}.`,
+  'Jeremy Whiteford, engineering leader.',
+  ...INTRO,
+  `Expertise: ${SKILLS.map(([h, , chips]) => `${h}: ${chips.map(([, l]) => l).join(', ')}`).join('. ')}.`,
   `Activity: ${total} contributions in the last 12 months, across all my GitHub accounts, rebuilt every night, last synced ${updated}. ${MERGED_PRS} merged pull requests to open-source projects.`,
 ].join(' ')
 
