@@ -39,7 +39,7 @@ test('renderHero shows the date of the last sync', () => {
 
 test('renderHero titles the three panes in plain words', () => {
   const svg = render()
-  for (const title of ['About', 'Expertise', 'Activity · live']) assert.match(svg, new RegExp(`> ${title} <`))
+  for (const title of ['About', 'Expertise', 'Activity · rebuilt nightly']) assert.match(svg, new RegExp(`> ${title} <`))
 })
 
 test('renderHero paints the dark and light palettes with different backgrounds', () => {
@@ -52,8 +52,8 @@ test('syncLabel shows the sync time in UTC-6', () => {
   assert.equal(syncLabel(new Date('2026-12-08T01:05:00Z')), 'Dec 7, 19:05')
 })
 
-test('renderHero says the activity data is rebuilt every night', () => {
-  assert.match(render(), /Rebuilt every night from all my GitHub accounts/)
+test('renderHero says the activity data comes from all accounts and is rebuilt every night', () => {
+  assert.match(render(), /across all my GitHub accounts, rebuilt every night/)
 })
 
 test('renderHero stacks the panes in a narrow image for phones', () => {
@@ -103,4 +103,19 @@ test('renderHero calls the VPAT work reporting', () => {
   const svg = render()
   assert.match(svg, /VPAT reporting/)
   assert.doesNotMatch(svg, /VPAT compliance/)
+})
+
+test('renderHero stretches the calendar across the full width of the activity pane', () => {
+  const days = new Map(Array.from({ length: 365 }, (_, i) => [new Date(Date.UTC(2026, 0, 4 + i)).toISOString().slice(0, 10), i % 5]))
+  for (const layout of Object.values(LAYOUTS)) {
+    const svg = renderHero(PALETTES.dark, days, 'Dec 7', layout)
+    const right = Math.max(...[...svg.matchAll(/<rect class="day" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map(([, x, w]) => Number(x) + Number(w)))
+    const edge = layout.activity.x + layout.activity.w - layout.pad
+    assert.ok(Math.abs(edge - right) < 4, `calendar ends at ${right}, pane content ends at ${edge}`)
+  }
+})
+
+test('renderHero lists each skill once', () => {
+  const svg = render()
+  assert.equal(svg.match(/>Code review</g), null)
 })
