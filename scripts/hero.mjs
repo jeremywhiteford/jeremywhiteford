@@ -20,10 +20,10 @@ const desktopLayout = () => {
   const topH = Math.max(aboutHeight(), skillsHeight(half - 2 * pad))
   const full = W - 2 * GAP
   const activityY = TOP + topH + GAP
-  const activityH = 210
+  const activityH = activityHeight(full - 2 * pad)
   const H = activityY + activityH + GAP
   return {
-    W, H, pad, cell: 12, step: 14,
+    W, H, pad,
     about: { x: GAP, y: TOP, w: half, h: topH },
     skills: { x: 2 * GAP + half, y: TOP, w: half, h: topH },
     activity: { x: GAP, y: activityY, w: full, h: activityH },
@@ -40,12 +40,12 @@ const mobileLayout = () => {
   const pad = 14
   const aboutH = aboutHeight()
   const skillsH = skillsHeight(w - 2 * pad)
-  const activityH = 170
+  const activityH = activityHeight(w - 2 * pad)
   const skillsY = TOP + aboutH + GAP
   const activityY = skillsY + skillsH + GAP
   const H = activityY + activityH + GAP
   return {
-    W, H, pad, cell: 6, step: 7,
+    W, H, pad,
     about: { x: GAP, y: TOP, w, h: aboutH },
     skills: { x: GAP, y: skillsY, w, h: skillsH },
     activity: { x: GAP, y: activityY, w, h: activityH },
@@ -118,8 +118,9 @@ const windowFrame = (p, { x, y, w, h }, label, grow, focus) =>
   title(p, x, y, label)
 
 export const INTRO = [
-  'I lead engineering teams, architect software platforms and actively build technology.',
-  'My experience covers engineering leadership, enterprise software, UX and design systems, accessibility and VPAT compliance, performance, cloud delivery and AI-assisted development.',
+  'I lead the teams that design, build and ship software: UX, accessibility, front end and back end.',
+  'I own hiring, vendors and release decisions. I build the first version of a new feature, then the team builds it for production.',
+  'In my last role, my teams cut accessibility errors across several products and released every two weeks.',
   'On evenings and weekends, I build and run software for small businesses in my own rural community.',
 ]
 
@@ -133,15 +134,17 @@ const ABOUT = [
   ['gap', 22],
   ['name', 'Jeremy Whiteford'],
   ['role', 'Engineering leader'],
+  ['former', 'Former VP of Digital Experience'],
   ...INTRO.flatMap((paragraph) => [
     ['gap', 10],
-    ...wrap(paragraph, 44).map((line) => ['text', line]),
+    ...wrap(paragraph, 46).map((line) => ['text', line]),
   ]),
 ]
 
 const aboutLine = (p, kind, value) => {
   if (kind === 'name') return span(value, p.text, `${bold} font-size="18"`)
   if (kind === 'role') return span(value, p.a2, bold)
+  if (kind === 'former') return span(value, p.dim)
   return span(value, p.text)
 }
 
@@ -168,12 +171,12 @@ const loadingSlot = (tl, L) => {
 }
 
 const SKILLS = [
-  ['Leadership', 'a1', [['', 'Engineering teams'], ['', 'Technical direction'], ['', 'Code review'], ['', 'Release management']]],
+  ['Leadership', 'a1', [['', 'Engineering teams'], ['', 'Technical direction'], ['', 'Hiring'], ['', 'Vendors'], ['', 'Release management']]],
   ['Architecture and code review', 'a2', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['payloadcms', 'Payload CMS']]],
-  ['Testing', 'foam', [['playwright', 'Playwright'], ['storybook', 'Storybook'], ['chromatic', 'Chromatic'], ['puppeteer', 'Puppeteer'], ['', 'Visual regression']]],
-  ['Accessibility and quality', 'a2', [['', 'WCAG'], ['', 'VPAT compliance'], ['', 'Performance'], ['', 'Design systems']]],
-  ['Delivery and operations', 'gold', [['github', 'GitHub org admin'], ['githubactions', 'GitHub Actions'], ['cloudflare', 'Cloudflare'], ['docker', 'Docker'], ['sentry', 'Sentry'], ['jira', 'Jira']]],
-  ['AI development', 'a1', [['', 'Agent workflows'], ['', 'Right model for each task'], ['', 'Shared agent rules']]],
+  ['Testing and visual regression', 'foam', [['playwright', 'Playwright'], ['storybook', 'Storybook'], ['chromatic', 'Chromatic']]],
+  ['Accessibility and design', 'a2', [['', 'WCAG'], ['', 'VPAT reporting'], ['', 'Design systems']]],
+  ['Delivery and operations', 'gold', [['github', 'GitHub'], ['cloudflare', 'Cloudflare'], ['docker', 'Docker'], ['sentry', 'Sentry'], ['jira', 'Jira']]],
+  ['AI development', 'a1', [['', 'Agent workflows'], ['', 'Right model for each task']]],
 ]
 
 const SKILLS_NOTE = 'The tools I use most. I learn the stack each team uses.'
@@ -185,7 +188,7 @@ const chip = (p, colour, x, y, [icon, label]) => {
   return glyph + text(x + 18, y, span(label, p.text))
 }
 
-const chipWidth = ([, label]) => 18 + label.length * 6.9 + 14
+const chipWidth = ([, label]) => 18 + label.length * 6.9 + 10
 
 const chipRows = (chips, maxWidth) => {
   const rows = [[]]
@@ -203,6 +206,11 @@ const aboutHeight = () =>
 
 const skillsHeight = (width) =>
   SKILLS.reduce((h, [, , chips]) => h + 22 + chipRows(chips, width).length * 19, 4) + 26 + 18
+
+const CALENDAR_TOP = 72
+const MAX_COLUMNS = 53
+
+const activityHeight = (width) => Math.round(CALENDAR_TOP + 7 * (width / MAX_COLUMNS) + 44)
 
 export const LAYOUTS = { desktop: desktopLayout(), mobile: mobileLayout() }
 
@@ -249,33 +257,39 @@ const monthLabels = (p, entries, offset, x, y, step) => {
   }).join('')
 }
 
-const calendar = (p, L, days, x, y) => {
+const round = (n) => Math.round(n * 100) / 100
+
+const calendar = (p, days, x, y, width) => {
   const entries = [...days]
   const offset = weekdayOf(entries[0][0])
+  const columns = Math.ceil((entries.length + offset) / 7)
+  const step = width / columns
+  const cell = round(step * 0.84)
+  const gap = step - cell
   const quartiles = quartilesOf(entries.map(([, c]) => c))
-  const radius = L.cell > 8 ? 2 : 1
+  const radius = cell > 8 ? 2 : 1
   const cells = entries.map(([, count], i) => {
     const slot = i + offset
     const fill = p.cells[levelFor(count, quartiles)]
-    return `<rect class="day" x="${x + Math.floor(slot / 7) * L.step}" y="${y + (slot % 7) * L.step}" width="${L.cell}" height="${L.cell}" rx="${radius}" fill="${fill}"/>`
+    return `<rect class="day" x="${round(x + gap / 2 + Math.floor(slot / 7) * step)}" y="${round(y + (slot % 7) * step)}" width="${cell}" height="${cell}" rx="${radius}" fill="${fill}"/>`
   })
-  return monthLabels(p, entries, offset, x, y - 6, L.step) + cells.join('')
+  return { svg: monthLabels(p, entries, offset, x, y - 6, step) + cells.join(''), height: 7 * step }
 }
 
 const activityPane = (tl, p, L, days, total) => {
   const x = L.activity.x + L.pad
   const y = L.activity.y
   const width = L.activity.w - 2 * L.pad
-  const gridH = 7 * L.step
-  const calendarY = y + 72
+  const calendarY = y + CALENDAR_TOP
+  const grid = calendar(p, days, x, calendarY, width)
   return [
     `<g style="${appear(tl, T.activity)}">`,
     text(x, y + 30, span(total, p.gold, `${bold} font-size="16"`) + span(' contributions in the last 12 months', p.text), 'font-size="12"'),
-    text(x, y + 47, span('Rebuilt every night from all my GitHub accounts', p.foam), 'font-size="10.5"'),
+    text(x, y + 47, span('across all my GitHub accounts', p.dim), 'font-size="11"'),
     '</g>',
-    calendar(p, L, days, x, calendarY),
-    `<rect class="cover" x="${x - 2}" y="${calendarY - 16}" width="${width + 6}" height="${gridH + 20}" fill="${p.base}" style="${wipe(tl, T.calendar, 1)}"/>`,
-    text(x, calendarY + gridH + 22, span(String(MERGED_PRS), p.gold, bold) + span(' merged pull requests to open-source projects', p.text), `font-size="12" style="${appear(tl, T.calendar + 1.1)}"`),
+    grid.svg,
+    `<rect class="cover" x="${x - 2}" y="${calendarY - 16}" width="${width + 6}" height="${grid.height + 20}" fill="${p.base}" style="${wipe(tl, T.calendar, 1)}"/>`,
+    text(x, calendarY + grid.height + 22, span(String(MERGED_PRS), p.gold, bold) + span(' merged pull requests to open-source projects', p.text), `font-size="12" style="${appear(tl, T.calendar + 1.1)}"`),
   ].join('\n')
 }
 
@@ -291,7 +305,7 @@ const windows = (tl, p, L, days, total) => {
   const growSkills = resize(tl, L.skills, 1, L.skillsStart.h / L.skills.h)
   const about = windowFrame(p, L.about, 'About', growAbout, { cls: '', style: except(tl, T.split, T.focusBack) })
   const skills = windowFrame(p, L.skills, 'Expertise', growSkills, { cls: 'gone', style: between(tl, T.split, T.split2) })
-  const activity = windowFrame(p, L.activity, 'Activity · live', { cls: '', style: '' }, { cls: 'gone', style: between(tl, T.split2, T.focusBack) })
+  const activity = windowFrame(p, L.activity, 'Activity · rebuilt nightly', { cls: '', style: '' }, { cls: 'gone', style: between(tl, T.split2, T.focusBack) })
   return [
     `<g>${about}${loadingSlot(tl, L)}${aboutPane(tl, p, L)}</g>`,
     `<g style="${appear(tl, T.split)}"><g style="${move(tl, T.split, L.skillsEnter)}">${skills}${skillsPane(tl, p, L)}</g></g>`,
@@ -306,7 +320,7 @@ const STATIC_CSS = `
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }`
 
 const summary = (total, updated) => [
-  'Jeremy Whiteford, engineering leader.',
+  'Jeremy Whiteford, engineering leader and former VP of Digital Experience.',
   ...INTRO,
   `Expertise: ${SKILLS.map(([h, , chips]) => `${h}: ${chips.map(([, l]) => l).join(', ')}`).join('. ')}. ${SKILLS_NOTE}`,
   `Activity: ${total} contributions in the last 12 months, across all my GitHub accounts, rebuilt every night, last synced ${updated}. ${MERGED_PRS} merged pull requests to open-source projects.`,
