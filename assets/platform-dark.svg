@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="527" viewBox="0 0 840 527" role="img" aria-label="How the platform works. One codebase for every client: 8 client sites, an admin dashboard, a help site and a template, plus 27 shared packages and 24 workflows. Each client site gets its own Cloudflare Worker, D1 database, R2 bucket and MCP server. How a change ships: I or a coding agent open a pull request. CI runs tests, migrations and secret scans. An AI reviewer comments on every change. I review design, UX and accessibility work. Staging first, then I release by hand. 5,081 commits since December 2025. The repo is private because it holds client work." font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">
+<rect width="840" height="527" fill="#121019"/>
+<rect x="10" y="16" width="820" height="501" rx="4" fill="#191724" stroke="#403d52" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect x="22" y="9" width="170" height="14" fill="#191724"/><text x="30" y="20" font-size="11"><tspan fill="#ebbcba" font-weight="700"> How the platform works </tspan></text>
+<text x="28" y="44" ><tspan fill="#9ccfd8" font-weight="700">❯ </tspan><tspan fill="#e0def4" >tree flagstaff-platform -L 2</tspan></text>
+<text x="28" y="63" ><tspan fill="#908caa" ></tspan><tspan fill="#c4a7e7" font-weight="700">flagstaff-platform/</tspan></text><text x="358" y="63" ><tspan fill="#908caa" ># one codebase for every client</tspan></text>
+<text x="28" y="82" ><tspan fill="#908caa" >├── </tspan><tspan fill="#c4a7e7" font-weight="700">apps/</tspan></text>
+<text x="28" y="101" ><tspan fill="#908caa" >│   ├── </tspan><tspan fill="#e0def4" >8 client sites</tspan></text><text x="358" y="101" ><tspan fill="#908caa" ># one Next.js + Payload CMS app each</tspan></text>
+<text x="28" y="120" ><tspan fill="#908caa" >│   ├── </tspan><tspan fill="#e0def4" >admin</tspan></text><text x="358" y="120" ><tspan fill="#908caa" ># one dashboard across every site</tspan></text>
+<text x="28" y="139" ><tspan fill="#908caa" >│   ├── </tspan><tspan fill="#e0def4" >docs</tspan></text><text x="358" y="139" ><tspan fill="#908caa" ># help site for clients</tspan></text>
+<text x="28" y="158" ><tspan fill="#908caa" >│   └── </tspan><tspan fill="#e0def4" >template</tspan></text><text x="358" y="158" ><tspan fill="#908caa" ># start point for a new client</tspan></text>
+<text x="28" y="177" ><tspan fill="#908caa" >├── </tspan><tspan fill="#e0def4" >packages/ (27)</tspan></text><text x="358" y="177" ><tspan fill="#908caa" ># shared blocks, UI, SEO, email, AI</tspan></text>
+<text x="28" y="196" ><tspan fill="#908caa" >└── </tspan><tspan fill="#e0def4" >.github/workflows/ (24)</tspan></text><text x="358" y="196" ><tspan fill="#908caa" ># tests, deploys, backups, releases</tspan></text>
+
+<text x="28" y="227" ><tspan fill="#9ccfd8" font-weight="700">❯ </tspan><tspan fill="#e0def4" >deploy --client &lt;name&gt;</tspan></text>
+<text x="28" y="246" ><tspan fill="#908caa" ></tspan><tspan fill="#e0def4" >each client site</tspan></text>
+<text x="28" y="265" ><tspan fill="#908caa" >├─▶ </tspan><tspan fill="#e0def4" >own Cloudflare Worker</tspan></text><text x="358" y="265" ><tspan fill="#908caa" ># the site runs here</tspan></text>
+<text x="28" y="284" ><tspan fill="#908caa" >├─▶ </tspan><tspan fill="#e0def4" >own D1 database</tspan></text><text x="358" y="284" ><tspan fill="#908caa" ># content stays separate</tspan></text>
+<text x="28" y="303" ><tspan fill="#908caa" >├─▶ </tspan><tspan fill="#e0def4" >own R2 bucket</tspan></text><text x="358" y="303" ><tspan fill="#908caa" ># files and images</tspan></text>
+<text x="28" y="322" ><tspan fill="#908caa" >└─▶ </tspan><tspan fill="#e0def4" >own MCP server</tspan></text><text x="358" y="322" ><tspan fill="#908caa" ># 17 tools for Claude, ChatGPT or Grok</tspan></text>
+
+<text x="28" y="353" ><tspan fill="#9ccfd8" font-weight="700">❯ </tspan><tspan fill="#e0def4" >cat how-a-change-ships.md</tspan></text>
+<text x="28" y="372" ><tspan fill="#f6c177" font-weight="700">1  </tspan><tspan fill="#e0def4" >I or a coding agent open a pull request</tspan></text>
+<text x="28" y="391" ><tspan fill="#f6c177" font-weight="700">2  </tspan><tspan fill="#e0def4" >CI runs tests, migrations and secret scans</tspan></text>
+<text x="28" y="410" ><tspan fill="#f6c177" font-weight="700">3  </tspan><tspan fill="#e0def4" >An AI reviewer comments on every change</tspan></text>
+<text x="28" y="429" ><tspan fill="#f6c177" font-weight="700">4  </tspan><tspan fill="#e0def4" >I review design, UX and accessibility work</tspan></text>
+<text x="28" y="448" ><tspan fill="#f6c177" font-weight="700">5  </tspan><tspan fill="#e0def4" >Staging first, then I release by hand</tspan></text>
+
+<text x="28" y="479" ><tspan fill="#9ccfd8" font-weight="700">ℹ </tspan><tspan fill="#9ccfd8" >5,081 commits since Dec 2025</tspan></text>
+<text x="28" y="498" ><tspan fill="#9ccfd8" font-weight="700">ℹ </tspan><tspan fill="#9ccfd8" >Private repo: it holds client work</tspan></text>
+</svg>

@@ -1,7 +1,8 @@
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-dark-mobile.svg" />
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-light-mobile.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-light.svg" />
-  <img src="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-dark.svg" width="100%" alt="Jeremy Whiteford, engineering leader. About, skills and activity panes. The same text is below the image." />
+  <img src="https://raw.githubusercontent.com/jeremywhiteford/jeremywhiteford/output/hero-light.svg" width="100%" alt="Jeremy Whiteford, engineering leader. About, skills and activity panes. The same text is below the image." />
 </picture>
 
 ### About
@@ -15,9 +16,12 @@ Evenings and weekends, I consult and build tech for small businesses in my count
 <details>
 <summary>How the platform works</summary>
 
-<img src="assets/platform.svg" alt="Jeremy and coding agents open pull requests in one monorepo. CI gates check every pull request. Each of the 8 client sites deploys to its own Cloudflare Worker, D1 database and R2 bucket, each with its own MCP server." width="100%" />
-
-The platform repo is private because it holds client work.
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/platform-dark-mobile.svg" />
+  <source media="(max-width: 600px)" srcset="assets/platform-light-mobile.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/platform-dark.svg" />
+  <img src="assets/platform-light.svg" width="100%" alt="One codebase for every client: 8 client sites, an admin dashboard, a help site and a template, plus 27 shared packages and 24 workflows. Each client site gets its own Cloudflare Worker, D1 database, R2 bucket and MCP server. How a change ships: I or a coding agent open a pull request. CI runs tests, migrations and secret scans. An AI reviewer comments on every change. I review design, UX and accessibility work. Staging first, then I release by hand. The repo is private because it holds client work." />
+</picture>
 
 </details>
 
@@ -32,7 +36,9 @@ The platform repo is private because it holds client work.
 
 ### Activity
 
-The graph counts contributions from all my GitHub accounts. A GitHub Action updates it every day.
+The Activity pane is live. Every night, a GitHub Action counts the contributions from all my GitHub accounts and draws the image again.
+
+My client work is on [@Flagstaff-Builds](https://github.com/Flagstaff-Builds).
 
 - [herdr-remote](https://github.com/dcolinmorgan/herdr-remote/pulls?q=is%3Apr+author%3Ajeremywhiteford+is%3Amerged): 20 merged pull requests to the Mac app, web app, installer and CI
 - [webstudio-community](https://github.com/webstudio-is/webstudio-community/pulls?q=is%3Apr+author%3AFlagstaff-Builds+is%3Amerged): 11 merged documentation pull requests

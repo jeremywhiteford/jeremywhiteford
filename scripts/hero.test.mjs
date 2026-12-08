@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { PALETTES, levelFor, quartilesOf, renderHero } from './hero.mjs'
+import { LAYOUTS, levelFor, quartilesOf, renderHero, syncLabel } from './hero.mjs'
+import { PALETTES } from './svg.mjs'
 
 const daysFrom = (counts) =>
   new Map(counts.map((count, i) => [`2026-01-${String(i + 1).padStart(2, '0')}`, count]))
@@ -44,6 +45,19 @@ test('renderHero paints the dark and light palettes with different backgrounds',
   const light = renderHero(PALETTES.light, daysFrom([3]), 'Dec 7')
   assert.match(render(), new RegExp(PALETTES.dark.base))
   assert.doesNotMatch(light, new RegExp(PALETTES.dark.base))
+})
+
+test('syncLabel shows the sync time in UTC-6', () => {
+  assert.equal(syncLabel(new Date('2026-12-08T01:05:00Z')), 'Dec 7, 19:05')
+})
+
+test('renderHero says the activity data is rebuilt every night', () => {
+  assert.match(render(), /Live: rebuilt every night from all my GitHub accounts/)
+})
+
+test('renderHero stacks the panes in a narrow image for phones', () => {
+  const svg = renderHero(PALETTES.dark, daysFrom([3]), 'Dec 7', LAYOUTS.mobile)
+  assert.match(svg, /^<svg[^>]* width="420"/)
 })
 
 test('renderHero turns off every animation when the reader asks for reduced motion', () => {
