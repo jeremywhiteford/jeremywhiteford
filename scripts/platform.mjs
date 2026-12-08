@@ -16,7 +16,7 @@ const SESSION = [
   ['cmd', 'tree flagstaff-platform -L 2'],
   ['tree', 'flagstaff-platform/', 'one codebase for every client'],
   ['tree', '├── apps/', ''],
-  ['tree', '│   ├── 8 client sites', 'one Next.js + Payload CMS app each'],
+  ['tree', '│   ├── client sites', 'one Next.js + Payload CMS app each'],
   ['tree', '│   ├── admin', 'one dashboard across every site'],
   ['tree', '│   ├── docs', 'help site for clients'],
   ['tree', '│   └── template', 'start point for a new client'],
@@ -64,7 +64,7 @@ const row = (p, size, x, y, [kind, a, b]) => {
   return { svg: text(x, y, span('ℹ ', p.foam, bold) + span(a, p.foam)), lines: 1 }
 }
 
-const SUMMARY = 'How the platform works. One codebase for every client: 8 client sites, an admin dashboard, a help site and a template, plus 27 shared packages and 24 workflows. Each client site gets its own Cloudflare Worker, D1 database, R2 bucket and MCP server. How a change ships: I or a coding agent open a pull request. CI runs tests, migrations and secret scans. An AI reviewer comments on every change. I review design, UX and accessibility work. Staging first, then I release by hand. 5,081 commits since December 2025. The repo is private because it holds client work.'
+const SUMMARY = 'How the platform works. One codebase for every client: the client sites, an admin dashboard, a help site and a template, plus 27 shared packages and 24 workflows. Each client site gets its own Cloudflare Worker, D1 database, R2 bucket and MCP server. How a change ships: I or a coding agent open a pull request. CI runs tests, migrations and secret scans. An AI reviewer comments on every change. I review design, UX and accessibility work. Staging first, then I release by hand. 5,081 commits since December 2025. The repo is private because it holds client work.'
 
 export function renderPlatform(p, sizeName) {
   const size = SIZES[sizeName]

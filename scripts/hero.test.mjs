@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 
-import { LAYOUTS, levelFor, quartilesOf, renderHero, syncLabel } from './hero.mjs'
+import { INTRO, LAYOUTS, levelFor, quartilesOf, renderHero, syncLabel } from './hero.mjs'
 import { PALETTES } from './svg.mjs'
 
 const daysFrom = (counts) =>
@@ -39,7 +39,7 @@ test('renderHero shows the date of the last sync', () => {
 
 test('renderHero titles the three panes in plain words', () => {
   const svg = render()
-  for (const title of ['About', 'Expertise', 'Activity']) assert.match(svg, new RegExp(`> ${title} <`))
+  for (const title of ['About', 'Expertise', 'Activity · live']) assert.match(svg, new RegExp(`> ${title} <`))
 })
 
 test('renderHero paints the dark and light palettes with different backgrounds', () => {
@@ -53,7 +53,7 @@ test('syncLabel shows the sync time in UTC-6', () => {
 })
 
 test('renderHero says the activity data is rebuilt every night', () => {
-  assert.match(render(), /Live: rebuilt every night from all my GitHub accounts/)
+  assert.match(render(), /Rebuilt every night from all my GitHub accounts/)
 })
 
 test('renderHero stacks the panes in a narrow image for phones', () => {
@@ -66,19 +66,31 @@ test('renderHero turns off every animation when the reader asks for reduced moti
 })
 
 
-test('the README introduction stays equivalent to the hero in every layout and palette', () => {
+test('renderHero spans the activity pane across the full width', () => {
+  assert.match(render(), /<rect x="10" y="\d+" width="820" height="\d+" rx="4" fill="[^"]+" stroke=/)
+})
+
+test('the README alt text and the hero both carry the full introduction', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
-  const paragraphs = readme.split('### About\n\n')[1].split('\n\n### Selected achievements')[0].split('\n\n')
-  assert.equal(paragraphs.length, 3)
+  const alt = /<img src="[^"]*hero-light\.svg"[^>]*alt="([^"]*)"/.exec(readme)[1]
   for (const palette of Object.values(PALETTES)) {
     for (const layout of Object.values(LAYOUTS)) {
       const svg = renderHero(palette, daysFrom([3]), 'Dec 7', layout)
       const label = /aria-label="([^"]*)"/.exec(svg)[1]
       const visibleText = [...svg.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((match) => match[1]).join(' ')
-      for (const paragraph of paragraphs) {
+      for (const paragraph of INTRO) {
+        assert.ok(alt.includes(paragraph), `README alt text lacks: ${paragraph}`)
         assert.ok(label.includes(paragraph), `Accessible label lacks: ${paragraph}`)
         assert.ok(visibleText.includes(paragraph), `Visible hero lacks: ${paragraph}`)
       }
     }
   }
+})
+
+test('renderHero names no AI products or tools that Jeremy does not use', () => {
+  assert.doesNotMatch(render(), /Claude|Codex|CodeRabbit|Figma/)
+})
+
+test('renderHero says the expertise list is a sample', () => {
+  assert.match(render(), /I learn the stack each team uses/)
 })

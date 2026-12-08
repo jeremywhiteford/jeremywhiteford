@@ -15,3 +15,7 @@ test('renderPlatform draws the repo as a tree', () => {
 test('renderPlatform makes a narrow image for phones', () => {
   assert.match(renderPlatform(PALETTES.light, 'mobile'), /^<svg[^>]* width="420"/)
 })
+
+test('renderPlatform does not say how many clients there are', () => {
+  for (const size of ['desktop', 'mobile']) assert.doesNotMatch(renderPlatform(PALETTES.dark, size), /\d+ client/)
+})

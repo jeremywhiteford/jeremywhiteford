@@ -12,21 +12,23 @@ const LOADING_GRAPHIC = ''
 
 const GAP = 10
 const TOP = 34
-const ACTIVITY_H = 170
-const SKILLS_H = 306
 
 const desktopLayout = () => {
   const W = 840
-  const H = 530
+  const pad = 18
   const half = (W - 3 * GAP) / 2
-  const fullH = H - TOP - GAP
+  const topH = Math.max(aboutHeight(), skillsHeight(half - 2 * pad))
+  const full = W - 2 * GAP
+  const activityY = TOP + topH + GAP
+  const activityH = 210
+  const H = activityY + activityH + GAP
   return {
-    W, H, pad: 18, showName: true,
-    about: { x: GAP, y: TOP, w: half, h: fullH },
-    skills: { x: 2 * GAP + half, y: TOP, w: half, h: SKILLS_H },
-    activity: { x: 2 * GAP + half, y: TOP + SKILLS_H + GAP, w: half, h: ACTIVITY_H },
-    aboutStart: { w: W - 2 * GAP },
-    skillsStart: { h: fullH },
+    W, H, pad, cell: 12, step: 14,
+    about: { x: GAP, y: TOP, w: half, h: topH },
+    skills: { x: 2 * GAP + half, y: TOP, w: half, h: topH },
+    activity: { x: GAP, y: activityY, w: full, h: activityH },
+    aboutStart: { w: full, h: H - TOP - GAP },
+    skillsStart: { h: H - TOP - GAP },
     skillsEnter: `translateX(${W}px)`,
     activityEnter: `translateY(${H}px)`,
   }
@@ -35,32 +37,32 @@ const desktopLayout = () => {
 const mobileLayout = () => {
   const W = 420
   const w = W - 2 * GAP
-  const aboutH = 420
+  const pad = 14
+  const aboutH = aboutHeight()
+  const skillsH = skillsHeight(w - 2 * pad)
+  const activityH = 170
   const skillsY = TOP + aboutH + GAP
-  const activityY = skillsY + SKILLS_H + GAP
-  const H = activityY + ACTIVITY_H + GAP
+  const activityY = skillsY + skillsH + GAP
+  const H = activityY + activityH + GAP
   return {
-    W, H, pad: 14, showName: false,
+    W, H, pad, cell: 6, step: 7,
     about: { x: GAP, y: TOP, w, h: aboutH },
-    skills: { x: GAP, y: skillsY, w, h: SKILLS_H },
-    activity: { x: GAP, y: activityY, w, h: ACTIVITY_H },
-    aboutStart: { w },
-    skillsStart: { h: SKILLS_H },
+    skills: { x: GAP, y: skillsY, w, h: skillsH },
+    activity: { x: GAP, y: activityY, w, h: activityH },
+    aboutStart: { w, h: aboutH },
+    skillsStart: { h: skillsH },
     skillsEnter: `translateY(${H}px)`,
     activityEnter: `translateY(${H}px)`,
   }
 }
 
-export const LAYOUTS = { desktop: desktopLayout(), mobile: mobileLayout() }
 
 const TOTAL = 8
 const LEVELS = 4
-const CELL = 6
-const STEP = 7
 const MERGED_PRS = 31
 const SYNC_ZONE = 'Etc/GMT+6'
 const EASE = 'animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);'
-const T = { whoami: 0.3, loading: 0.8, about: 1.8, split: 3.6, skills: 4.0, split2: 5.6, activity: 6.0, calendar: 6.2 }
+const T = { whoami: 0.3, loading: 0.8, about: 1.8, split: 3.6, skills: 4.0, split2: 5.6, activity: 6.0, calendar: 6.2, focusBack: 7.6 }
 const MOVE = 0.35
 const LINE_STEP = 0.09
 
@@ -78,9 +80,10 @@ const createTimeline = () => {
 }
 
 const appear = (tl, t) => tl.add([[0, 'opacity: 0'], [t, 'opacity: 0'], [t + 0.01, 'opacity: 1']])
-const until = (tl, t) => tl.add([[0, 'opacity: 1'], [t, 'opacity: 1'], [t + 0.01, 'opacity: 0']])
 const between = (tl, from, to) =>
   tl.add([[0, 'opacity: 0'], [from, 'opacity: 0'], [from + 0.01, 'opacity: 1'], [to, 'opacity: 1'], [to + 0.01, 'opacity: 0']])
+const except = (tl, from, to) =>
+  tl.add([[0, 'opacity: 1'], [from, 'opacity: 1'], [from + 0.01, 'opacity: 0'], [to, 'opacity: 0'], [to + 0.01, 'opacity: 1']])
 
 const move = (tl, t, from) =>
   tl.add([[0, `transform: ${from}`], [t, `transform: ${from}; ${EASE}`], [t + MOVE, 'transform: none']])
@@ -88,6 +91,19 @@ const move = (tl, t, from) =>
 const wipe = (tl, t, duration, steps) => {
   const timing = steps ? `animation-timing-function: steps(${steps}, end);` : ''
   return tl.add([[0, 'transform: scaleX(1)'], [t, `transform: scaleX(1); ${timing}`], [t + duration, 'transform: scaleX(0)']])
+}
+
+const resize = (tl, pane, sx, sy) => {
+  if (sx === 1 && sy === 1) return { cls: '', style: '' }
+  const scale = (a, b) => `transform: scale(${a.toFixed(4)}, ${b.toFixed(4)});`
+  const stops = tl.add([
+    [0, scale(sx, sy)],
+    [T.split, `${scale(sx, sy)} ${EASE}`],
+    [T.split + MOVE, scale(1, sy)],
+    [T.split2, `${scale(1, sy)} ${EASE}`],
+    [T.split2 + MOVE, scale(1, 1)],
+  ])
+  return { cls: 'grow', style: `transform-origin: ${pane.x}px ${pane.y}px; ${stops}` }
 }
 
 const typed = (tl, p, x, y, cmd, t) => {
@@ -101,10 +117,10 @@ const windowFrame = (p, { x, y, w, h }, label, grow, focus) =>
   `<g class="${focus.cls}" style="${focus.style}">${box(x, y, w, h, 'none', 'url(#focus)')}</g></g>` +
   title(p, x, y, label)
 
-const INTRO = [
+export const INTRO = [
   'I lead engineering teams, architect software platforms and actively build technology.',
-  'My experience spans engineering leadership, enterprise software, accessibility, design systems, cloud infrastructure and AI-assisted development.',
-  'Outside my corporate career, I independently build and operate software platforms supporting rural businesses.',
+  'My experience covers engineering leadership, enterprise software, UX and design systems, accessibility and VPAT compliance, performance, cloud delivery and AI-assisted development.',
+  'On evenings and weekends, I build and run software for small businesses in my own rural community.',
 ]
 
 const wrap = (paragraph, width) => paragraph.split(' ').reduce((lines, word) => {
@@ -126,9 +142,6 @@ const ABOUT = [
 const aboutLine = (p, kind, value) => {
   if (kind === 'name') return span(value, p.text, `${bold} font-size="18"`)
   if (kind === 'role') return span(value, p.a2, bold)
-  if (kind === 'head') return span(value, p.a1, bold)
-  if (kind === 'strong') return span(value, p.text, bold)
-  if (kind === 'dim') return span(value, p.dim)
   return span(value, p.text)
 }
 
@@ -140,8 +153,7 @@ const aboutPane = (tl, p, L) => {
   for (const [kind, value] of ABOUT) {
     if (kind === 'gap') { y += value; continue }
     y += kind === 'name' ? 24 : 19
-    const left = kind === 'indent' ? x + 2 * CHAR : x
-    rows.push(text(left, y, aboutLine(p, kind, value), `style="${appear(tl, t)}"`))
+    rows.push(text(x, y, aboutLine(p, kind, value), `style="${appear(tl, t)}"`))
     t += LINE_STEP
   }
   return rows.join('\n')
@@ -150,18 +162,21 @@ const aboutPane = (tl, p, L) => {
 const loadingSlot = (tl, L) => {
   const { width, height } = LOADING_SLOT
   const x = L.about.x + (L.aboutStart.w - width) / 2
-  const y = L.about.y + (L.about.h - height) / 2
+  const y = L.about.y + (L.aboutStart.h - height) / 2
   return `<g id="loading-slot" class="gone" style="${between(tl, T.loading, T.about)}">` +
     `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" overflow="visible">${LOADING_GRAPHIC}</svg></g>`
 }
 
 const SKILLS = [
-  ['Leadership', 'a1', [['', 'Engineering teams'], ['', 'Technical direction'], ['', 'Software delivery']]],
-  ['Platforms', 'a2', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['payloadcms', 'Payload CMS']]],
-  ['Cloud and delivery', 'gold', [['cloudflare', 'Cloudflare'], ['docker', 'Docker'], ['githubactions', 'GitHub Actions']]],
-  ['Design and quality', 'a2', [['', 'Accessibility (WCAG)'], ['', 'Design systems'], ['figma', 'UX/UI in Figma']]],
-  ['AI development', 'a1', [['', 'Shared agent rules'], ['claude', 'Claude'], ['', 'Codex'], ['coderabbit', 'CodeRabbit']]],
+  ['Leadership', 'a1', [['', 'Engineering teams'], ['', 'Technical direction'], ['', 'Code review'], ['', 'Release management']]],
+  ['Architecture and code review', 'a2', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['payloadcms', 'Payload CMS']]],
+  ['Testing', 'foam', [['playwright', 'Playwright'], ['storybook', 'Storybook'], ['chromatic', 'Chromatic'], ['puppeteer', 'Puppeteer'], ['', 'Visual regression']]],
+  ['Accessibility and quality', 'a2', [['', 'WCAG'], ['', 'VPAT compliance'], ['', 'Performance'], ['', 'Design systems']]],
+  ['Delivery and operations', 'gold', [['github', 'GitHub org admin'], ['githubactions', 'GitHub Actions'], ['cloudflare', 'Cloudflare'], ['docker', 'Docker'], ['sentry', 'Sentry'], ['jira', 'Jira']]],
+  ['AI development', 'a1', [['', 'Agent workflows'], ['', 'Right model for each task'], ['', 'Shared agent rules']]],
 ]
+
+const SKILLS_NOTE = 'The tools I use most. I learn the stack each team uses.'
 
 const chip = (p, colour, x, y, [icon, label]) => {
   const glyph = icon
@@ -183,6 +198,14 @@ const chipRows = (chips, maxWidth) => {
   return rows
 }
 
+const aboutHeight = () =>
+  ABOUT.reduce((h, [kind, value]) => h + (kind === 'gap' ? value : kind === 'name' ? 24 : 19), 32) + 20
+
+const skillsHeight = (width) =>
+  SKILLS.reduce((h, [, , chips]) => h + 22 + chipRows(chips, width).length * 19, 4) + 26 + 18
+
+export const LAYOUTS = { desktop: desktopLayout(), mobile: mobileLayout() }
+
 const skillsPane = (tl, p, L) => {
   const x = L.skills.x + L.pad
   let y = L.skills.y + 4
@@ -196,6 +219,8 @@ const skillsPane = (tl, p, L) => {
     })
     return `<g style="${appear(tl, T.skills + i * 0.2)}">${head}${lines.join('')}</g>`
   })
+  const note = text(x, y + 26, span(SKILLS_NOTE, p.dim), `font-size="11" style="${appear(tl, T.skills + SKILLS.length * 0.2)}"`)
+  parts.push(note)
   return `<g font-size="11.5">${parts.join('\n')}</g>`
 }
 
@@ -214,66 +239,59 @@ export function levelFor(count, quartiles) {
 const weekdayOf = (date) => new Date(`${date}T00:00:00Z`).getUTCDay()
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-const monthLabels = (p, entries, offset, x, y) => {
+const monthLabels = (p, entries, offset, x, y, step) => {
   let last = -4
   return entries.flatMap(([date], i) => {
     const column = Math.floor((i + offset) / 7)
     if (date.slice(8) !== '01' || column - last < 3) return []
     last = column
-    return [text(x + column * STEP, y, span(MONTHS[Number(date.slice(5, 7)) - 1], p.dim), 'font-size="10"')]
+    return [text(x + column * step, y, span(MONTHS[Number(date.slice(5, 7)) - 1], p.dim), 'font-size="10"')]
   }).join('')
 }
 
-const calendar = (p, days, x, y) => {
+const calendar = (p, L, days, x, y) => {
   const entries = [...days]
   const offset = weekdayOf(entries[0][0])
   const quartiles = quartilesOf(entries.map(([, c]) => c))
+  const radius = L.cell > 8 ? 2 : 1
   const cells = entries.map(([, count], i) => {
     const slot = i + offset
     const fill = p.cells[levelFor(count, quartiles)]
-    return `<rect class="day" x="${x + Math.floor(slot / 7) * STEP}" y="${y + (slot % 7) * STEP}" width="${CELL}" height="${CELL}" rx="1" fill="${fill}"/>`
+    return `<rect class="day" x="${x + Math.floor(slot / 7) * L.step}" y="${y + (slot % 7) * L.step}" width="${L.cell}" height="${L.cell}" rx="${radius}" fill="${fill}"/>`
   })
-  return monthLabels(p, entries, offset, x, y - 6) + cells.join('')
+  return monthLabels(p, entries, offset, x, y - 6, L.step) + cells.join('')
 }
 
 const activityPane = (tl, p, L, days, total) => {
   const x = L.activity.x + L.pad
   const y = L.activity.y
   const width = L.activity.w - 2 * L.pad
+  const gridH = 7 * L.step
+  const calendarY = y + 72
   return [
     `<g style="${appear(tl, T.activity)}">`,
     text(x, y + 30, span(total, p.gold, `${bold} font-size="16"`) + span(' contributions in the last 12 months', p.text), 'font-size="12"'),
-    text(x, y + 47, span('Live: rebuilt every night from all my GitHub accounts', p.foam), 'font-size="10.5"'),
+    text(x, y + 47, span('Rebuilt every night from all my GitHub accounts', p.foam), 'font-size="10.5"'),
     '</g>',
-    calendar(p, days, x, y + 72),
-    `<rect class="cover" x="${x - 2}" y="${y + 56}" width="${width + 6}" height="68" fill="${p.base}" style="${wipe(tl, T.calendar, 1)}"/>`,
-    text(x, y + 142, span(String(MERGED_PRS), p.gold, bold) + span(' merged pull requests to open-source projects', p.text), `font-size="12" style="${appear(tl, T.calendar + 1.1)}"`),
+    calendar(p, L, days, x, calendarY),
+    `<rect class="cover" x="${x - 2}" y="${calendarY - 16}" width="${width + 6}" height="${gridH + 20}" fill="${p.base}" style="${wipe(tl, T.calendar, 1)}"/>`,
+    text(x, calendarY + gridH + 22, span(String(MERGED_PRS), p.gold, bold) + span(' merged pull requests to open-source projects', p.text), `font-size="12" style="${appear(tl, T.calendar + 1.1)}"`),
   ].join('\n')
 }
 
 const topBar = (p, L, updated) => [
   `<rect width="${L.W}" height="${L.H}" fill="${p.desk}"/>`,
   `<rect x="${GAP}" y="6" width="${L.W - 2 * GAP}" height="20" rx="4" fill="${p.bar}"/>`,
-  ...[1, 2, 3].map((n, i) => {
-    const x = GAP + 8 + i * 22
-    const active = n === 1
-    return `<rect x="${x}" y="10" width="18" height="12" rx="3" fill="${active ? p.a1 : 'none'}"/>` +
-      text(x + 9, 20, span(String(n), active ? p.base : p.dim), `text-anchor="middle" font-size="10" ${bold}`)
-  }),
-  L.showName ? text(L.W / 2, 20, span('jeremywhiteford', p.text, bold), 'text-anchor="middle" font-size="11"') : '',
+  text(GAP + 10, 20, span('jeremywhiteford', p.text, bold), 'font-size="11"'),
   text(L.W - GAP - 10, 20, span('● live', p.foam, bold) + span(` · synced ${updated}`, p.dim), 'text-anchor="end" font-size="11"'),
 ]
 
 const windows = (tl, p, L, days, total) => {
-  const growAbout = L.aboutStart.w === L.about.w
-    ? { cls: '', style: '' }
-    : { cls: 'from-left', style: move(tl, T.split, `scaleX(${(L.aboutStart.w / L.about.w).toFixed(4)})`) }
-  const growSkills = L.skillsStart.h === L.skills.h
-    ? { cls: '', style: '' }
-    : { cls: 'from-top', style: move(tl, T.split2, `scaleY(${(L.skillsStart.h / L.skills.h).toFixed(4)})`) }
-  const about = windowFrame(p, L.about, 'About', growAbout, { cls: 'gone', style: until(tl, T.split) })
+  const growAbout = resize(tl, L.about, L.aboutStart.w / L.about.w, L.aboutStart.h / L.about.h)
+  const growSkills = resize(tl, L.skills, 1, L.skillsStart.h / L.skills.h)
+  const about = windowFrame(p, L.about, 'About', growAbout, { cls: '', style: except(tl, T.split, T.focusBack) })
   const skills = windowFrame(p, L.skills, 'Expertise', growSkills, { cls: 'gone', style: between(tl, T.split, T.split2) })
-  const activity = windowFrame(p, L.activity, 'Activity', { cls: '', style: '' }, { cls: '', style: '' })
+  const activity = windowFrame(p, L.activity, 'Activity · live', { cls: '', style: '' }, { cls: 'gone', style: between(tl, T.split2, T.focusBack) })
   return [
     `<g>${about}${loadingSlot(tl, L)}${aboutPane(tl, p, L)}</g>`,
     `<g style="${appear(tl, T.split)}"><g style="${move(tl, T.split, L.skillsEnter)}">${skills}${skillsPane(tl, p, L)}</g></g>`,
@@ -283,15 +301,14 @@ const windows = (tl, p, L, days, total) => {
 
 const STATIC_CSS = `
   .gone { opacity: 0; }
-  .from-left { transform-box: fill-box; transform-origin: left; }
-  .from-top { transform-box: fill-box; transform-origin: top; }
+  .grow { transform-box: view-box; }
   .cover { transform-box: fill-box; transform-origin: right; transform: scaleX(0); shape-rendering: crispEdges; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }`
 
 const summary = (total, updated) => [
   'Jeremy Whiteford, engineering leader.',
   ...INTRO,
-  `Expertise: ${SKILLS.map(([h, , chips]) => `${h}: ${chips.map(([, l]) => l).join(', ')}`).join('. ')}.`,
+  `Expertise: ${SKILLS.map(([h, , chips]) => `${h}: ${chips.map(([, l]) => l).join(', ')}`).join('. ')}. ${SKILLS_NOTE}`,
   `Activity: ${total} contributions in the last 12 months, across all my GitHub accounts, rebuilt every night, last synced ${updated}. ${MERGED_PRS} merged pull requests to open-source projects.`,
 ].join(' ')
 
