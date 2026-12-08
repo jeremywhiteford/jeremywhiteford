@@ -95,11 +95,13 @@ test('the README never combines a width query with a colour scheme query', () =>
   }
 })
 
-test('the README gives every graphic a dark and a light picture', () => {
+test('the README wraps every dark and light picture in a link that GitHub hides by theme', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
   for (const name of ['hero', 'platform']) {
-    assert.match(readme, new RegExp(`src="[^"]*${name}-dark\\.svg#gh-dark-mode-only"`))
-    assert.match(readme, new RegExp(`src="[^"]*${name}-light\\.svg#gh-light-mode-only"`))
+    for (const theme of ['dark', 'light']) {
+      const link = `<a href="[^"]*${name}-${theme}\\.svg#gh-${theme}-mode-only">\\n<picture>`
+      assert.match(readme, new RegExp(link))
+    }
   }
 })
 
