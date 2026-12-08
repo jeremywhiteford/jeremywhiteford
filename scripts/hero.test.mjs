@@ -72,7 +72,7 @@ test('renderHero spans the activity pane across the full width', () => {
 
 test('the README alt text and the hero both carry the full introduction', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
-  const alt = /<img src="[^"]*hero-light\.svg"[^>]*alt="([^"]*)"/.exec(readme)[1]
+  const alt = /<img src="[^"]*hero-light\.svg[^"]*"[^>]*alt="([^"]*)"/.exec(readme)[1]
   for (const palette of Object.values(PALETTES)) {
     for (const layout of Object.values(LAYOUTS)) {
       const svg = renderHero(palette, daysFrom([3]), 'Dec 7', layout)
@@ -84,6 +84,22 @@ test('the README alt text and the hero both carry the full introduction', () => 
         assert.ok(visibleText.includes(paragraph), `Visible hero lacks: ${paragraph}`)
       }
     }
+  }
+})
+
+test('the README never combines a width query with a colour scheme query', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+  const mediaQueries = [...readme.matchAll(/media="([^"]*)"/g)].map((match) => match[1])
+  for (const query of mediaQueries) {
+    assert.doesNotMatch(query, /prefers-color-scheme/, `GitHub rewrites this query: ${query}`)
+  }
+})
+
+test('the README gives every graphic a dark and a light picture', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
+  for (const name of ['hero', 'platform']) {
+    assert.match(readme, new RegExp(`src="[^"]*${name}-dark\\.svg#gh-dark-mode-only"`))
+    assert.match(readme, new RegExp(`src="[^"]*${name}-light\\.svg#gh-light-mode-only"`))
   }
 })
 
