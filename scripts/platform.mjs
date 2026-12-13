@@ -13,8 +13,8 @@ const PAD = 18
 const LINE = 19
 
 const SESSION = [
-  ['cmd', 'tree flagstaff-platform -L 2'],
-  ['tree', 'flagstaff-platform/', 'one codebase for every client'],
+  ['cmd', 'tree site-platform -L 2'],
+  ['tree', 'site-platform/', 'one codebase for every client'],
   ['tree', '├── apps/', ''],
   ['tree', '│   ├── client sites', 'one Next.js + Payload CMS app each'],
   ['tree', '│   ├── admin', 'one dashboard across every site'],
@@ -30,15 +30,10 @@ const SESSION = [
   ['tree', '├─▶ own R2 bucket', 'files and images'],
   ['tree', '└─▶ own MCP server', '17 tools for Claude, ChatGPT or Grok'],
   ['gap'],
-  ['cmd', 'cat how-a-change-ships.md'],
-  ['step', '1', 'I or a coding agent open a pull request'],
-  ['step', '2', 'CI runs tests, migrations and secret scans'],
-  ['step', '3', 'An AI reviewer comments on every change'],
-  ['step', '4', 'I review design, UX and accessibility work'],
-  ['step', '5', 'Staging first, then I release by hand'],
-  ['gap'],
-  ['info', '5,081 commits since Dec 2025'],
-  ['info', 'Private repo: it holds client work'],
+  ['cmd', 'cat architecture.md'],
+  ['info', 'I share UI and email code across sites.'],
+  ['info', 'I keep each site’s data and files separate.'],
+  ['info', 'I can deploy one site at a time.'],
 ]
 
 const treeRow = (p, size, x, y, branch, note) => {
@@ -60,11 +55,10 @@ const keepSpaces = (s) => s.replaceAll(' ', ' ')
 const row = (p, size, x, y, [kind, a, b]) => {
   if (kind === 'cmd') return { svg: text(x, y, prompt(p, a)), lines: 1 }
   if (kind === 'tree') return treeRow(p, size, x, y, a, b)
-  if (kind === 'step') return { svg: text(x, y, span(keepSpaces(`${a}  `), p.gold, bold) + span(b, p.text)), lines: 1 }
   return { svg: text(x, y, span('ℹ ', p.foam, bold) + span(a, p.foam)), lines: 1 }
 }
 
-const SUMMARY = 'How the platform works. One codebase for every client: the client sites, an admin dashboard, a help site and a template, plus 27 shared packages and 24 workflows. Each client site gets its own Cloudflare Worker, D1 database, R2 bucket and MCP server. How a change ships: I or a coding agent open a pull request. CI runs tests, migrations and secret scans. An AI reviewer comments on every change. I review design, UX and accessibility work. Staging first, then I release by hand. 5,081 commits since December 2025. The repo is private because it holds client work.'
+const SUMMARY = 'I built a platform for multiple client sites in one codebase. Each site has its own Next.js and Payload CMS app, Cloudflare Worker, D1 database, R2 bucket and MCP server. The sites share 27 packages for features including UI, SEO and email. I manage them from one dashboard and deploy each site separately.'
 
 export function renderPlatform(p, sizeName) {
   const size = SIZES[sizeName]
@@ -81,7 +75,7 @@ export function renderPlatform(p, sizeName) {
     svgOpen(size.W, H, SUMMARY, 13),
     `<rect width="${size.W}" height="${H}" fill="${p.desk}"/>`,
     box(GAP, GAP + 6, size.W - 2 * GAP, H - 2 * GAP - 6, p.base, p.inactive),
-    title(p, GAP, GAP + 6, 'How the platform works'),
+    title(p, GAP, GAP + 6, 'Multi-site architecture'),
     rows.join('\n'),
     '</svg>',
   ].join('\n')

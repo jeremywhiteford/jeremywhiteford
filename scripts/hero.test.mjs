@@ -137,3 +137,12 @@ test('renderHero lists each skill once', () => {
   const svg = render()
   assert.equal(svg.match(/>Code review</g), null)
 })
+
+test('the activity pane describes upstream work without a fixed PR count', () => {
+  for (const layout of Object.values(LAYOUTS)) {
+    const svg = renderHero(PALETTES.dark, daysFrom([2]), 'Dec 7', layout)
+    assert.match(svg, />Upstream merges</)
+    assert.match(svg, /aria-label="[^"]*merged my contributions/)
+    assert.doesNotMatch(svg, /\d+ merged pull requests/)
+  }
+})
