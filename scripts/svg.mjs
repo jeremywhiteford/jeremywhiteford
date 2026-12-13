@@ -1,13 +1,14 @@
+// My custom terminal theme in dark and light mode.
 export const PALETTES = {
   dark: {
-    desk: '#121019', bar: '#1f1d2e', base: '#191724', text: '#e0def4', dim: '#908caa',
-    a1: '#ebbcba', a2: '#c4a7e7', foam: '#9ccfd8', gold: '#f6c177', pine: '#31748f',
-    inactive: '#403d52', cells: ['#26233a', '#21475a', '#31748f', '#5fa3b3', '#9ccfd8'],
+    desk: '#100b09', bar: '#32251c', base: '#1c1410', text: '#f0dfc2', dim: '#b49978',
+    a1: '#e1b354', a2: '#ed9951', foam: '#77ad80', gold: '#ffd982', pine: '#bf7449',
+    inactive: '#694321', cells: ['#32251c', '#694321', '#bf7449', '#e1b354', '#ffd982'],
   },
   light: {
-    desk: '#f2e9e1', bar: '#fffaf3', base: '#faf4ed', text: '#575279', dim: '#797593',
-    a1: '#d7827e', a2: '#907aa9', foam: '#56949f', gold: '#ea9d34', pine: '#286983',
-    inactive: '#dfdad9', cells: ['#f2e9e1', '#c9dfe3', '#8fbcc4', '#56949f', '#286983'],
+    desk: '#edddc3', bar: '#f5e7cf', base: '#fff4dd', text: '#32251c', dim: '#745b47',
+    a1: '#805409', a2: '#94451f', foam: '#306544', gold: '#784709', pine: '#694321',
+    inactive: '#c9ad85', cells: ['#efdfc6', '#e6be78', '#cd8f43', '#a35a2d', '#694321'],
   },
 }
 
