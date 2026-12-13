@@ -118,9 +118,8 @@ const windowFrame = (p, { x, y, w, h }, label, grow, focus) =>
   title(p, x, y, label)
 
 export const INTRO = [
-  'I lead the teams that design, build and ship software: UX, accessibility, front end and back end.',
-  'I own hiring, vendors and release decisions. I build the first version of a new feature, then the team builds it for production.',
-  'In my last role, my teams cut accessibility errors across several products and released every two weeks.',
+  'I led teams that reduced accessibility errors across several products and shipped every two weeks.',
+  'I lead engineering across UX, accessibility, front end and back end, with responsibility for hiring, vendors and releases.',
   'On evenings and weekends, I build and run software for small businesses in my own rural community.',
 ]
 
