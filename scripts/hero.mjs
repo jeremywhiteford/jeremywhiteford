@@ -59,7 +59,6 @@ const mobileLayout = () => {
 
 const TOTAL = 8
 const LEVELS = 4
-const MERGED_PRS = 31
 const SYNC_ZONE = 'Etc/GMT+6'
 const EASE = 'animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);'
 const T = { whoami: 0.3, loading: 0.8, about: 1.8, split: 3.6, skills: 4.0, split2: 5.6, activity: 6.0, calendar: 6.2, focusBack: 7.6 }
@@ -288,7 +287,7 @@ const activityPane = (tl, p, L, days, total) => {
     '</g>',
     grid.svg,
     `<rect class="cover" x="${x - 2}" y="${calendarY - 16}" width="${width + 6}" height="${grid.height + 20}" fill="${p.base}" style="${wipe(tl, T.calendar, 1)}"/>`,
-    text(x, calendarY + grid.height + 22, span(String(MERGED_PRS), p.gold, bold) + span(' merged pull requests to open-source projects', p.text), `font-size="12" style="${appear(tl, T.calendar + 1.1)}"`),
+    text(x, calendarY + grid.height + 22, span('Upstream merges', p.gold, bold) + span(' across open source projects', p.text), `font-size="12" style="${appear(tl, T.calendar + 1.1)}"`),
   ].join('\n')
 }
 
@@ -322,7 +321,7 @@ const summary = (total, updated) => [
   'Jeremy Whiteford, engineering leader and former VP of Digital Experience.',
   ...INTRO,
   `Expertise: ${SKILLS.map(([h, , chips]) => `${h}: ${chips.map(([, l]) => l).join(', ')}`).join('. ')}. ${SKILLS_NOTE}`,
-  `Activity: ${total} contributions in the last 12 months, across all my GitHub accounts, rebuilt every night, last synced ${updated}. ${MERGED_PRS} merged pull requests to open-source projects.`,
+  `Activity: ${total} contributions in the last 12 months, across all my GitHub accounts, rebuilt every night, last synced ${updated}. Maintainers have merged my contributions to several open source projects.`,
 ].join(' ')
 
 export function renderHero(p, days, updated, L = LAYOUTS.desktop) {
