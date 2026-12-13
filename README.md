@@ -11,7 +11,15 @@
 </picture>
 </a>
 
-I lead engineering teams and still write code. I use AI agents to implement changes and review pull requests. [LinkedIn](https://www.linkedin.com/in/jeremywhiteford/)
+I lead engineering teams and still write code. [LinkedIn](https://www.linkedin.com/in/jeremywhiteford/)
+
+**Agent orchestration**
+
+I built an orchestration loop that can implement an entire epic across multiple AI models and machines. When an agent nears its context limit, it hands off the work automatically. Another model can pick up where it left off on a different machine and repeat the handoff as needed.
+
+**Code review**
+
+I built an automated PR review workflow that applies my engineering standards and writes comments in my voice. It adjusts how much explanation each developer gets based on their experience.
 
 **Featured project:** [repo-baseline](https://github.com/jeremywhiteford/repo-baseline) helps teams preview and apply consistent GitHub rules, settings, and workflows.
 
